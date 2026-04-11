@@ -41,7 +41,7 @@ void StartCOMTask(void const * argument)
 				custom_client_data.mouse_right=0;
 				memcpy(Interactive_Frame.InteractiveFrameBuffer+JUDGE_DATA_OFFSET,&custom_client_data,sizeof(custom_client_data_t));
 				Append_CRC_Check_Sum(Interactive_Frame.InteractiveFrameBuffer,Interactive_Frame.InteractiveFrameBuffer[1]);
-				HAL_UART_Transmit(&huart2,Interactive_Frame.InteractiveFrameBuffer,(Interactive_Frame.InteractiveFrameBuffer[1] + 9),0xff);
+				HAL_UART_Transmit(&huart1,Interactive_Frame.InteractiveFrameBuffer,(Interactive_Frame.InteractiveFrameBuffer[1] + 9),0xff);
 				osDelay(30);
 							
 				custom_client_data.key_value1=0;
@@ -52,7 +52,7 @@ void StartCOMTask(void const * argument)
 				custom_client_data.mouse_right=0;
 				memcpy(Interactive_Frame.InteractiveFrameBuffer+JUDGE_DATA_OFFSET,&custom_client_data,sizeof(custom_client_data_t));
 				Append_CRC_Check_Sum(Interactive_Frame.InteractiveFrameBuffer,Interactive_Frame.InteractiveFrameBuffer[1]);
-				HAL_UART_Transmit(&huart2,Interactive_Frame.InteractiveFrameBuffer,(Interactive_Frame.InteractiveFrameBuffer[1] + 9),0xff);
+				HAL_UART_Transmit(&huart1,Interactive_Frame.InteractiveFrameBuffer,(Interactive_Frame.InteractiveFrameBuffer[1] + 9),0xff);
 				osDelay(30);
 
 				//	+100
@@ -64,7 +64,7 @@ void StartCOMTask(void const * argument)
 				custom_client_data.mouse_right=0;
 				memcpy(Interactive_Frame.InteractiveFrameBuffer+JUDGE_DATA_OFFSET,&custom_client_data,sizeof(custom_client_data_t));
 				Append_CRC_Check_Sum(Interactive_Frame.InteractiveFrameBuffer,Interactive_Frame.InteractiveFrameBuffer[1]);
-				HAL_UART_Transmit(&huart2,Interactive_Frame.InteractiveFrameBuffer,(Interactive_Frame.InteractiveFrameBuffer[1] + 9),0xff);
+				HAL_UART_Transmit(&huart1,Interactive_Frame.InteractiveFrameBuffer,(Interactive_Frame.InteractiveFrameBuffer[1] + 9),0xff);
 				osDelay(50);
 
 				custom_client_data.key_value1=0;
@@ -75,7 +75,7 @@ void StartCOMTask(void const * argument)
 				custom_client_data.mouse_right=0;
 				memcpy(Interactive_Frame.InteractiveFrameBuffer+JUDGE_DATA_OFFSET,&custom_client_data,sizeof(custom_client_data_t));
 				Append_CRC_Check_Sum(Interactive_Frame.InteractiveFrameBuffer,Interactive_Frame.InteractiveFrameBuffer[1]);
-				HAL_UART_Transmit(&huart2,Interactive_Frame.InteractiveFrameBuffer,(Interactive_Frame.InteractiveFrameBuffer[1] + 9),0xff);
+				HAL_UART_Transmit(&huart1,Interactive_Frame.InteractiveFrameBuffer,(Interactive_Frame.InteractiveFrameBuffer[1] + 9),0xff);
 				osDelay(50);
 
 				custom_client_data.key_value1=0;
@@ -86,7 +86,7 @@ void StartCOMTask(void const * argument)
 				custom_client_data.mouse_right=0;
 				memcpy(Interactive_Frame.InteractiveFrameBuffer+JUDGE_DATA_OFFSET,&custom_client_data,sizeof(custom_client_data_t));
 				Append_CRC_Check_Sum(Interactive_Frame.InteractiveFrameBuffer,Interactive_Frame.InteractiveFrameBuffer[1]);//���ݶεĳ�����8
-				HAL_UART_Transmit(&huart2,Interactive_Frame.InteractiveFrameBuffer,(Interactive_Frame.InteractiveFrameBuffer[1] + 9),0xff);
+				HAL_UART_Transmit(&huart1,Interactive_Frame.InteractiveFrameBuffer,(Interactive_Frame.InteractiveFrameBuffer[1] + 9),0xff);
 				osDelay(50);
 
 				//	确认
@@ -98,7 +98,7 @@ void StartCOMTask(void const * argument)
 				custom_client_data.mouse_right=0;
 				memcpy(Interactive_Frame.InteractiveFrameBuffer+JUDGE_DATA_OFFSET,&custom_client_data,sizeof(custom_client_data_t));
 				Append_CRC_Check_Sum(Interactive_Frame.InteractiveFrameBuffer,Interactive_Frame.InteractiveFrameBuffer[1]);//���ݶεĳ�����8
-				HAL_UART_Transmit(&huart2,Interactive_Frame.InteractiveFrameBuffer,(Interactive_Frame.InteractiveFrameBuffer[1] + 9),0xff);
+				HAL_UART_Transmit(&huart1,Interactive_Frame.InteractiveFrameBuffer,(Interactive_Frame.InteractiveFrameBuffer[1] + 9),0xff);
 				osDelay(50);
 
 				custom_client_data.key_value1=0;
@@ -109,7 +109,7 @@ void StartCOMTask(void const * argument)
 				custom_client_data.mouse_right=0;
 				memcpy(Interactive_Frame.InteractiveFrameBuffer+JUDGE_DATA_OFFSET,&custom_client_data,sizeof(custom_client_data_t));
 				Append_CRC_Check_Sum(Interactive_Frame.InteractiveFrameBuffer,Interactive_Frame.InteractiveFrameBuffer[1]);//���ݶεĳ�����8
-				HAL_UART_Transmit(&huart2,Interactive_Frame.InteractiveFrameBuffer,(Interactive_Frame.InteractiveFrameBuffer[1] + 9),0xff);
+				HAL_UART_Transmit(&huart1,Interactive_Frame.InteractiveFrameBuffer,(Interactive_Frame.InteractiveFrameBuffer[1] + 9),0xff);
 				osDelay(50);
 
 				custom_client_data.key_value1=0;
@@ -120,7 +120,7 @@ void StartCOMTask(void const * argument)
 				custom_client_data.mouse_right=0;
 				memcpy(Interactive_Frame.InteractiveFrameBuffer+JUDGE_DATA_OFFSET,&custom_client_data,sizeof(custom_client_data_t));
 				Append_CRC_Check_Sum(Interactive_Frame.InteractiveFrameBuffer,Interactive_Frame.InteractiveFrameBuffer[1]);//���ݶεĳ�����8
-				HAL_UART_Transmit(&huart2,Interactive_Frame.InteractiveFrameBuffer,(Interactive_Frame.InteractiveFrameBuffer[1] + 9),0xff);
+				HAL_UART_Transmit(&huart1,Interactive_Frame.InteractiveFrameBuffer,(Interactive_Frame.InteractiveFrameBuffer[1] + 9),0xff);
 				osDelay(100);
 				
 				// 是
@@ -132,7 +132,7 @@ void StartCOMTask(void const * argument)
 				custom_client_data.mouse_right=0;
 				memcpy(Interactive_Frame.InteractiveFrameBuffer+JUDGE_DATA_OFFSET,&custom_client_data,sizeof(custom_client_data_t));
 				Append_CRC_Check_Sum(Interactive_Frame.InteractiveFrameBuffer,Interactive_Frame.InteractiveFrameBuffer[1]);//���ݶεĳ�����8
-				HAL_UART_Transmit(&huart2,Interactive_Frame.InteractiveFrameBuffer,(Interactive_Frame.InteractiveFrameBuffer[1] + 9),0xff);
+				HAL_UART_Transmit(&huart1,Interactive_Frame.InteractiveFrameBuffer,(Interactive_Frame.InteractiveFrameBuffer[1] + 9),0xff);
 				osDelay(50);
 
 				custom_client_data.key_value1=0;
@@ -143,7 +143,7 @@ void StartCOMTask(void const * argument)
 				custom_client_data.mouse_right=0;
 				memcpy(Interactive_Frame.InteractiveFrameBuffer+JUDGE_DATA_OFFSET,&custom_client_data,sizeof(custom_client_data_t));
 				Append_CRC_Check_Sum(Interactive_Frame.InteractiveFrameBuffer,Interactive_Frame.InteractiveFrameBuffer[1]);//���ݶεĳ�����8
-				HAL_UART_Transmit(&huart2,Interactive_Frame.InteractiveFrameBuffer,(Interactive_Frame.InteractiveFrameBuffer[1] + 9),0xff);
+				HAL_UART_Transmit(&huart1,Interactive_Frame.InteractiveFrameBuffer,(Interactive_Frame.InteractiveFrameBuffer[1] + 9),0xff);
 				osDelay(50);
 
 				custom_client_data.key_value1=0;
@@ -154,7 +154,7 @@ void StartCOMTask(void const * argument)
 				custom_client_data.mouse_right=0;
 				memcpy(Interactive_Frame.InteractiveFrameBuffer+JUDGE_DATA_OFFSET,&custom_client_data,sizeof(custom_client_data_t));
 				Append_CRC_Check_Sum(Interactive_Frame.InteractiveFrameBuffer,Interactive_Frame.InteractiveFrameBuffer[1]);//���ݶεĳ�����8
-				HAL_UART_Transmit(&huart2,Interactive_Frame.InteractiveFrameBuffer,(Interactive_Frame.InteractiveFrameBuffer[1] + 9),0xff);
+				HAL_UART_Transmit(&huart1,Interactive_Frame.InteractiveFrameBuffer,(Interactive_Frame.InteractiveFrameBuffer[1] + 9),0xff);
 				osDelay(50);
 						
 				custom_client_data.key_value1=79;
@@ -165,7 +165,7 @@ void StartCOMTask(void const * argument)
 				custom_client_data.mouse_right=0;
 				memcpy(Interactive_Frame.InteractiveFrameBuffer+JUDGE_DATA_OFFSET,&custom_client_data,sizeof(custom_client_data_t));
 				Append_CRC_Check_Sum(Interactive_Frame.InteractiveFrameBuffer,Interactive_Frame.InteractiveFrameBuffer[1]);//���ݶεĳ�����8
-				HAL_UART_Transmit(&huart2,Interactive_Frame.InteractiveFrameBuffer,(Interactive_Frame.InteractiveFrameBuffer[1] + 9),0xff);
+				HAL_UART_Transmit(&huart1,Interactive_Frame.InteractiveFrameBuffer,(Interactive_Frame.InteractiveFrameBuffer[1] + 9),0xff);
 				osDelay(30);
 				
 				custom_client_data.key_value1=0;
@@ -176,7 +176,7 @@ void StartCOMTask(void const * argument)
 				custom_client_data.mouse_right=0;
 				memcpy(Interactive_Frame.InteractiveFrameBuffer+JUDGE_DATA_OFFSET,&custom_client_data,sizeof(custom_client_data_t));
 				Append_CRC_Check_Sum(Interactive_Frame.InteractiveFrameBuffer,Interactive_Frame.InteractiveFrameBuffer[1]);//���ݶεĳ�����8
-				HAL_UART_Transmit(&huart2,Interactive_Frame.InteractiveFrameBuffer,(Interactive_Frame.InteractiveFrameBuffer[1] + 9),0xff);
+				HAL_UART_Transmit(&huart1,Interactive_Frame.InteractiveFrameBuffer,(Interactive_Frame.InteractiveFrameBuffer[1] + 9),0xff);
 				
 				#if 1
 				osDelay(30);
@@ -191,7 +191,7 @@ void StartCOMTask(void const * argument)
 				custom_client_data.mouse_right=0;
 				memcpy(Interactive_Frame.InteractiveFrameBuffer+JUDGE_DATA_OFFSET,&custom_client_data,sizeof(custom_client_data_t));
 				Append_CRC_Check_Sum(Interactive_Frame.InteractiveFrameBuffer,Interactive_Frame.InteractiveFrameBuffer[1]);//���ݶεĳ�����8
-				HAL_UART_Transmit(&huart2,Interactive_Frame.InteractiveFrameBuffer,(Interactive_Frame.InteractiveFrameBuffer[1] + 9),0xff);
+				HAL_UART_Transmit(&huart1,Interactive_Frame.InteractiveFrameBuffer,(Interactive_Frame.InteractiveFrameBuffer[1] + 9),0xff);
 				osDelay(30);
 				
 				custom_client_data.key_value1=0;
@@ -202,7 +202,7 @@ void StartCOMTask(void const * argument)
 				custom_client_data.mouse_right=0;
 				memcpy(Interactive_Frame.InteractiveFrameBuffer+JUDGE_DATA_OFFSET,&custom_client_data,sizeof(custom_client_data_t));
 				Append_CRC_Check_Sum(Interactive_Frame.InteractiveFrameBuffer,Interactive_Frame.InteractiveFrameBuffer[1]);//���ݶεĳ�����8
-				HAL_UART_Transmit(&huart2,Interactive_Frame.InteractiveFrameBuffer,(Interactive_Frame.InteractiveFrameBuffer[1] + 9),0xff);
+				HAL_UART_Transmit(&huart1,Interactive_Frame.InteractiveFrameBuffer,(Interactive_Frame.InteractiveFrameBuffer[1] + 9),0xff);
 				#endif
 				
 				#if 0
@@ -218,7 +218,7 @@ void StartCOMTask(void const * argument)
 				custom_client_data.mouse_right=0;
 				memcpy(Interactive_Frame.InteractiveFrameBuffer+JUDGE_DATA_OFFSET,&custom_client_data,sizeof(custom_client_data_t));
 				Append_CRC_Check_Sum(Interactive_Frame.InteractiveFrameBuffer,Interactive_Frame.InteractiveFrameBuffer[1]);//���ݶεĳ�����8
-				HAL_UART_Transmit(&huart2,Interactive_Frame.InteractiveFrameBuffer,(Interactive_Frame.InteractiveFrameBuffer[1] + 9),0xff);
+				HAL_UART_Transmit(&huart1,Interactive_Frame.InteractiveFrameBuffer,(Interactive_Frame.InteractiveFrameBuffer[1] + 9),0xff);
 				osDelay(30);
 				
 				custom_client_data.key_value1=0;
@@ -229,7 +229,7 @@ void StartCOMTask(void const * argument)
 				custom_client_data.mouse_right=0;
 				memcpy(Interactive_Frame.InteractiveFrameBuffer+JUDGE_DATA_OFFSET,&custom_client_data,sizeof(custom_client_data_t));
 				Append_CRC_Check_Sum(Interactive_Frame.InteractiveFrameBuffer,Interactive_Frame.InteractiveFrameBuffer[1]);//���ݶεĳ�����8
-				HAL_UART_Transmit(&huart2,Interactive_Frame.InteractiveFrameBuffer,(Interactive_Frame.InteractiveFrameBuffer[1] + 9),0xff);
+				HAL_UART_Transmit(&huart1,Interactive_Frame.InteractiveFrameBuffer,(Interactive_Frame.InteractiveFrameBuffer[1] + 9),0xff);
 				#endif
 				
 				osDelay(150);
@@ -247,7 +247,7 @@ void StartCOMTask(void const * argument)
 				custom_client_data.mouse_right=0;
 				memcpy(Interactive_Frame.InteractiveFrameBuffer+JUDGE_DATA_OFFSET,&custom_client_data,sizeof(custom_client_data_t));
 				Append_CRC_Check_Sum(Interactive_Frame.InteractiveFrameBuffer,Interactive_Frame.InteractiveFrameBuffer[1]);//���ݶεĳ�����8
-				HAL_UART_Transmit(&huart2,Interactive_Frame.InteractiveFrameBuffer,(Interactive_Frame.InteractiveFrameBuffer[1] + 9),0xff);
+				HAL_UART_Transmit(&huart1,Interactive_Frame.InteractiveFrameBuffer,(Interactive_Frame.InteractiveFrameBuffer[1] + 9),0xff);
 				osDelay(30);
 
 				custom_client_data.key_value1=0;
@@ -258,7 +258,7 @@ void StartCOMTask(void const * argument)
 				custom_client_data.mouse_right=0;
 				memcpy(Interactive_Frame.InteractiveFrameBuffer+JUDGE_DATA_OFFSET,&custom_client_data,sizeof(custom_client_data_t));
 				Append_CRC_Check_Sum(Interactive_Frame.InteractiveFrameBuffer,Interactive_Frame.InteractiveFrameBuffer[1]);//���ݶεĳ�����8
-				HAL_UART_Transmit(&huart2,Interactive_Frame.InteractiveFrameBuffer,(Interactive_Frame.InteractiveFrameBuffer[1] + 9),0xff);
+				HAL_UART_Transmit(&huart1,Interactive_Frame.InteractiveFrameBuffer,(Interactive_Frame.InteractiveFrameBuffer[1] + 9),0xff);
 				osDelay(30);
 
 				custom_client_data.key_value1=17;			//	CTRL
@@ -269,7 +269,7 @@ void StartCOMTask(void const * argument)
 				custom_client_data.mouse_right=0;
 				memcpy(Interactive_Frame.InteractiveFrameBuffer+JUDGE_DATA_OFFSET,&custom_client_data,sizeof(custom_client_data_t));
 				Append_CRC_Check_Sum(Interactive_Frame.InteractiveFrameBuffer,Interactive_Frame.InteractiveFrameBuffer[1]);//���ݶεĳ�����8
-				HAL_UART_Transmit(&huart2,Interactive_Frame.InteractiveFrameBuffer,(Interactive_Frame.InteractiveFrameBuffer[1] + 9),0xff);
+				HAL_UART_Transmit(&huart1,Interactive_Frame.InteractiveFrameBuffer,(Interactive_Frame.InteractiveFrameBuffer[1] + 9),0xff);
 				osDelay(30);
 				
 				custom_client_data.key_value1=0;
@@ -280,7 +280,7 @@ void StartCOMTask(void const * argument)
 				custom_client_data.mouse_right=0;
 				memcpy(Interactive_Frame.InteractiveFrameBuffer+JUDGE_DATA_OFFSET,&custom_client_data,sizeof(custom_client_data_t));
 				Append_CRC_Check_Sum(Interactive_Frame.InteractiveFrameBuffer,Interactive_Frame.InteractiveFrameBuffer[1]);//���ݶεĳ�����8
-				HAL_UART_Transmit(&huart2,Interactive_Frame.InteractiveFrameBuffer,(Interactive_Frame.InteractiveFrameBuffer[1] + 9),0xff);
+				HAL_UART_Transmit(&huart1,Interactive_Frame.InteractiveFrameBuffer,(Interactive_Frame.InteractiveFrameBuffer[1] + 9),0xff);
 				osDelay(30);
 				
 				custom_client_data.key_value1=89;			//	按键	Y
@@ -291,7 +291,7 @@ void StartCOMTask(void const * argument)
 				custom_client_data.mouse_right=0;
 				memcpy(Interactive_Frame.InteractiveFrameBuffer+JUDGE_DATA_OFFSET,&custom_client_data,sizeof(custom_client_data_t));
 				Append_CRC_Check_Sum(Interactive_Frame.InteractiveFrameBuffer,Interactive_Frame.InteractiveFrameBuffer[1]);//���ݶεĳ�����8
-				HAL_UART_Transmit(&huart2,Interactive_Frame.InteractiveFrameBuffer,(Interactive_Frame.InteractiveFrameBuffer[1] + 9),0xff);
+				HAL_UART_Transmit(&huart1,Interactive_Frame.InteractiveFrameBuffer,(Interactive_Frame.InteractiveFrameBuffer[1] + 9),0xff);
 				osDelay(30);
 				
 				custom_client_data.key_value1=0;
@@ -302,7 +302,7 @@ void StartCOMTask(void const * argument)
 				custom_client_data.mouse_right=0;
 				memcpy(Interactive_Frame.InteractiveFrameBuffer+JUDGE_DATA_OFFSET,&custom_client_data,sizeof(custom_client_data_t));
 				Append_CRC_Check_Sum(Interactive_Frame.InteractiveFrameBuffer,Interactive_Frame.InteractiveFrameBuffer[1]);//���ݶεĳ�����8
-				HAL_UART_Transmit(&huart2,Interactive_Frame.InteractiveFrameBuffer,(Interactive_Frame.InteractiveFrameBuffer[1] + 9),0xff);
+				HAL_UART_Transmit(&huart1,Interactive_Frame.InteractiveFrameBuffer,(Interactive_Frame.InteractiveFrameBuffer[1] + 9),0xff);
 				osDelay(150);
 				
 				key2_num --;
@@ -318,7 +318,7 @@ void StartCOMTask(void const * argument)
 				custom_client_data.mouse_right=0;
 				memcpy(Interactive_Frame.InteractiveFrameBuffer+JUDGE_DATA_OFFSET,&custom_client_data,sizeof(custom_client_data_t));
 				Append_CRC_Check_Sum(Interactive_Frame.InteractiveFrameBuffer,Interactive_Frame.InteractiveFrameBuffer[1]);//���ݶεĳ�����8
-				HAL_UART_Transmit(&huart2,Interactive_Frame.InteractiveFrameBuffer,(Interactive_Frame.InteractiveFrameBuffer[1] + 9),0xff);
+				HAL_UART_Transmit(&huart1,Interactive_Frame.InteractiveFrameBuffer,(Interactive_Frame.InteractiveFrameBuffer[1] + 9),0xff);
 				osDelay(30);
 
 				custom_client_data.key_value1=0;
@@ -329,7 +329,7 @@ void StartCOMTask(void const * argument)
 				custom_client_data.mouse_right=0;
 				memcpy(Interactive_Frame.InteractiveFrameBuffer+JUDGE_DATA_OFFSET,&custom_client_data,sizeof(custom_client_data_t));
 				Append_CRC_Check_Sum(Interactive_Frame.InteractiveFrameBuffer,Interactive_Frame.InteractiveFrameBuffer[1]);//���ݶεĳ�����8
-				HAL_UART_Transmit(&huart2,Interactive_Frame.InteractiveFrameBuffer,(Interactive_Frame.InteractiveFrameBuffer[1] + 9),0xff);
+				HAL_UART_Transmit(&huart1,Interactive_Frame.InteractiveFrameBuffer,(Interactive_Frame.InteractiveFrameBuffer[1] + 9),0xff);
 				osDelay(30);
 
 				custom_client_data.key_value1=17;			//	CTRL
@@ -340,7 +340,7 @@ void StartCOMTask(void const * argument)
 				custom_client_data.mouse_right=0;
 				memcpy(Interactive_Frame.InteractiveFrameBuffer+JUDGE_DATA_OFFSET,&custom_client_data,sizeof(custom_client_data_t));
 				Append_CRC_Check_Sum(Interactive_Frame.InteractiveFrameBuffer,Interactive_Frame.InteractiveFrameBuffer[1]);//���ݶεĳ�����8
-				HAL_UART_Transmit(&huart2,Interactive_Frame.InteractiveFrameBuffer,(Interactive_Frame.InteractiveFrameBuffer[1] + 9),0xff);
+				HAL_UART_Transmit(&huart1,Interactive_Frame.InteractiveFrameBuffer,(Interactive_Frame.InteractiveFrameBuffer[1] + 9),0xff);
 				osDelay(30);
 				
 				custom_client_data.key_value1=0;
@@ -351,7 +351,7 @@ void StartCOMTask(void const * argument)
 				custom_client_data.mouse_right=0;
 				memcpy(Interactive_Frame.InteractiveFrameBuffer+JUDGE_DATA_OFFSET,&custom_client_data,sizeof(custom_client_data_t));
 				Append_CRC_Check_Sum(Interactive_Frame.InteractiveFrameBuffer,Interactive_Frame.InteractiveFrameBuffer[1]);//���ݶεĳ�����8
-				HAL_UART_Transmit(&huart2,Interactive_Frame.InteractiveFrameBuffer,(Interactive_Frame.InteractiveFrameBuffer[1] + 9),0xff);
+				HAL_UART_Transmit(&huart1,Interactive_Frame.InteractiveFrameBuffer,(Interactive_Frame.InteractiveFrameBuffer[1] + 9),0xff);
 				osDelay(30);
 				
 				custom_client_data.key_value1=89;			//	按键	Y
@@ -362,7 +362,7 @@ void StartCOMTask(void const * argument)
 				custom_client_data.mouse_right=0;
 				memcpy(Interactive_Frame.InteractiveFrameBuffer+JUDGE_DATA_OFFSET,&custom_client_data,sizeof(custom_client_data_t));
 				Append_CRC_Check_Sum(Interactive_Frame.InteractiveFrameBuffer,Interactive_Frame.InteractiveFrameBuffer[1]);//���ݶεĳ�����8
-				HAL_UART_Transmit(&huart2,Interactive_Frame.InteractiveFrameBuffer,(Interactive_Frame.InteractiveFrameBuffer[1] + 9),0xff);
+				HAL_UART_Transmit(&huart1,Interactive_Frame.InteractiveFrameBuffer,(Interactive_Frame.InteractiveFrameBuffer[1] + 9),0xff);
 				osDelay(30);
 				
 				custom_client_data.key_value1=0;
@@ -373,7 +373,7 @@ void StartCOMTask(void const * argument)
 				custom_client_data.mouse_right=0;
 				memcpy(Interactive_Frame.InteractiveFrameBuffer+JUDGE_DATA_OFFSET,&custom_client_data,sizeof(custom_client_data_t));
 				Append_CRC_Check_Sum(Interactive_Frame.InteractiveFrameBuffer,Interactive_Frame.InteractiveFrameBuffer[1]);//���ݶεĳ�����8
-				HAL_UART_Transmit(&huart2,Interactive_Frame.InteractiveFrameBuffer,(Interactive_Frame.InteractiveFrameBuffer[1] + 9),0xff);
+				HAL_UART_Transmit(&huart1,Interactive_Frame.InteractiveFrameBuffer,(Interactive_Frame.InteractiveFrameBuffer[1] + 9),0xff);
 				osDelay(150);
 			
 				key3_num --;

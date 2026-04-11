@@ -2,11 +2,16 @@
 #include "LED_Task.h"
 #include "KEY_Task.h"
 #include "ws2812b.h"
+#include "gpiob_0.h"
 
-extern SPI_HandleTypeDef hspi2;
+extern SPI_HandleTypeDef hspi1;
 extern uint8_t led1_cnt;
 extern uint8_t led2_cnt;
 extern uint8_t led3_cnt;
+
+//GPIOB0引脚计时变量
+extern uint32_t last_tick;
+extern uint32_t last_pulse;
 
 void StartLEDTask(void const * argument)
 {
@@ -20,7 +25,7 @@ void StartLEDTask(void const * argument)
     const uint8_t MIN_BRIGHTNESS = 100;				// 最小亮度（防止休眠）
 		const uint8_t MAX_BRIGHTNESS = 255;
 
-    WS2812B_Init(&hspi2);
+    WS2812B_Init(&hspi1);
     
     // 开机动画
     for (int blink = 0; blink < 3; blink++)
@@ -32,6 +37,10 @@ void StartLEDTask(void const * argument)
             osDelay(250);
         }
     }
+		
+	HAL_GPIO_WritePin(GPIOB, GPIO_PIN_0, GPIO_PIN_SET);
+	last_tick = HAL_GetTick();//记录初始时间
+	last_pulse = last_tick;	//记录低电平时间
 
     for (;;)
 		{
@@ -97,6 +106,9 @@ void StartLEDTask(void const * argument)
         led_last_cnt[2] = led3_cnt;
         
         WS2812B_Update();
+		
+		GPIO_State_Operate();
+		
         osDelay(1);  // 保持1ms延时保证实时性
     }
 }

@@ -1,12 +1,12 @@
 #include "ws2812b.h"
 #include "string.h"
 
-SPI_HandleTypeDef *hspi2_ws = NULL;
+SPI_HandleTypeDef *hspi1_ws = NULL;
 uint8_t spi_buffer[LED_NUM * 24 + 224];
 SemaphoreHandle_t ws2812_sem = NULL;
 
 void WS2812B_Init(SPI_HandleTypeDef *hspi) {
-    hspi2_ws = hspi;
+    hspi1_ws = hspi;
     
     // 创建信号量（如果尚未创建）
     if(ws2812_sem == NULL) {
@@ -38,15 +38,15 @@ void WS2812B_SetColor(uint16_t led, uint8_t g, uint8_t r, uint8_t b) {
 }
 
 void WS2812B_Update(void) {
-    if(ws2812_sem == NULL || hspi2_ws == NULL) return;  
+    if(ws2812_sem == NULL || hspi1_ws == NULL) return;  
         // 启动DMA传输
-        HAL_SPI_Transmit_DMA(hspi2_ws, spi_buffer, sizeof(spi_buffer));
+        HAL_SPI_Transmit_DMA(hspi1_ws, spi_buffer, sizeof(spi_buffer));
     
 }
 
 // DMA传输完成回调函数
 void HAL_SPI_TxCpltCallback(SPI_HandleTypeDef *hspi) {
-    if (hspi == hspi2_ws && ws2812_sem != NULL) {
+    if (hspi == hspi1_ws && ws2812_sem != NULL) {
         BaseType_t xHigherPriorityTaskWoken = pdFALSE;
         xSemaphoreGiveFromISR(ws2812_sem, &xHigherPriorityTaskWoken);
         portYIELD_FROM_ISR(xHigherPriorityTaskWoken);

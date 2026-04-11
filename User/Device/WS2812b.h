@@ -18,7 +18,7 @@ void WS2812B_SetColor(uint16_t led, uint8_t g, uint8_t r, uint8_t b);
 void WS2812B_Update(void);
 
 // 外部变量声明
-extern SPI_HandleTypeDef *hspi2_ws;
+extern SPI_HandleTypeDef *hspi1_ws;
 extern uint8_t spi_buffer[LED_NUM * 24 + 224];
 extern SemaphoreHandle_t ws2812_sem;
 

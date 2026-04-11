@@ -32,7 +32,7 @@ extern "C" {
 
 /* USER CODE END Includes */
 
-extern UART_HandleTypeDef huart2;
+extern UART_HandleTypeDef huart1;
 
 /* USER CODE BEGIN Private defines */
 /**DMA Memory Selection**/
@@ -115,7 +115,7 @@ extern UART_HandleTypeDef huart2;
 	#define KEY_PRESSED_OFFSET_B ((uint16_t)0x01<<15)
 /* USER CODE END Private defines */
 
-void MX_USART2_UART_Init(void);
+void MX_USART1_UART_Init(void);
 
 /* USER CODE BEGIN Prototypes */
 

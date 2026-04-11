@@ -5,5 +5,6 @@
 
 #include "CRC.h"
 #include "usart.h"
+#include <string.h>
 
 #endif

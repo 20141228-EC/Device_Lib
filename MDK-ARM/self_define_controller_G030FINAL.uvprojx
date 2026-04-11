@@ -10,13 +10,13 @@
       <TargetName>self_define_controller_G030FINAL</TargetName>
       <ToolsetNumber>0x4</ToolsetNumber>
       <ToolsetName>ARM-ADS</ToolsetName>
-      <pCCUsed>5060960::V5.06 update 7 (build 960)::.\ARMCC</pCCUsed>
+      <pCCUsed>5060750::V5.06 update 6 (build 750)::.\ARMCC</pCCUsed>
       <uAC6>0</uAC6>
       <TargetOption>
         <TargetCommonOption>
           <Device>STM32G030F6Px</Device>
           <Vendor>STMicroelectronics</Vendor>
-          <PackID>Keil.STM32G0xx_DFP.2.0.0</PackID>
+          <PackID>Keil.STM32G0xx_DFP.2.1.0</PackID>
           <PackURL>https://www.keil.com/pack/</PackURL>
           <Cpu>IRAM(0x20000000-0x20001FFF) IROM(0x8000000-0x8007FFF)  CLOCK(8000000) CPUTYPE("Cortex-M0+")</Cpu>
           <FlashUtilSpec></FlashUtilSpec>
@@ -702,11 +702,6 @@
               <FileName>stm32g0xx_hal_dma_ex.c</FileName>
               <FileType>1</FileType>
               <FilePath>../Drivers/STM32G0xx_HAL_Driver/Src/stm32g0xx_hal_dma_ex.c</FilePath>
-            </File>
-            <File>
-              <FileName>stm32g0xx_ll_dma.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>../Drivers/STM32G0xx_HAL_Driver/Src/stm32g0xx_ll_dma.c</FilePath>
             </File>
             <File>
               <FileName>stm32g0xx_hal_pwr.c</FileName>
@@ -1573,6 +1568,16 @@
               <FileName>WS2812b.h</FileName>
               <FileType>5</FileType>
               <FilePath>..\User\Device\WS2812b.h</FilePath>
+            </File>
+            <File>
+              <FileName>gpiob_0.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\Core\Inc\gpiob_0.h</FilePath>
+            </File>
+            <File>
+              <FileName>gpiob_0.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Core\Src\gpiob_0.c</FilePath>
             </File>
           </Files>
         </Group>
