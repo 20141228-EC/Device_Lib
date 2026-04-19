@@ -1,10 +1,50 @@
 #ifndef __COM_TASK_H
 #define __COM_TASK_H
 
-#include "cmsis_os.h"
+#include "com.h"
 
-#include "CRC.h"
-#include "usart.h"
-#include <string.h>
+enum KeyCode
+{
+    A = 65,
+    B = 66,
+    C = 67,
+    D = 68,
+    E = 69,
+    F = 70,
+    G = 71,
+    H = 72,
+    I = 73,
+    J = 74,
+    K = 75,
+    L = 76,
+    M = 77,
+    N = 78,
+    O = 79,
+    P = 80,
+    Q = 81,
+    R = 82,
+    S = 83,
+    T = 84,
+    U = 85,
+    V = 86,
+    W = 87,
+    X = 88,
+    Y = 89,
+    Z = 90,
+
+    // 数字键
+    NUM0 = 48,
+    NUM1 = 49,
+    NUM2 = 50,
+    NUM3 = 51,
+    NUM4 = 52,
+    NUM5 = 53,
+    NUM6 = 54,
+    NUM7 = 55,
+    NUM8 = 56,
+    NUM9 = 57,
+
+    CTRL = 17,
+};
 
 #endif

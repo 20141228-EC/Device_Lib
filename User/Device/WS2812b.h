@@ -10,7 +10,7 @@ extern "C" {
 #include "semphr.h"
 
 // 定义LED数量
-#define LED_NUM 3
+#define LED_NUM 5
 
 // 函数声明
 void WS2812B_Init(SPI_HandleTypeDef *hspi);
