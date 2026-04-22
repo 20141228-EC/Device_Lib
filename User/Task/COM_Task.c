@@ -27,9 +27,9 @@ void StartCOMTask(void const * argument)
 			if(key0_num != 0)
 			{
 				//一键买弹
-				Buy_Ammo();
-				//自定义一键调头
-				single_key(R);
+				Buy_Ammo_100();
+				// //自定义一键调头
+				// single_key(R);
 				osDelay(120);
 				key0_num--;
 			}
@@ -37,7 +37,7 @@ void StartCOMTask(void const * argument)
 			if(key1_num != 0)
 			{
 				//远程买弹100
-				Remote_buy_ammo();
+				Remote_buy_ammo_100();
 				osDelay(120);
 				key1_num--;
 			}
@@ -52,9 +52,9 @@ void StartCOMTask(void const * argument)
 			if(key0_num != 0)
 			{
 				//一键买弹
-				Buy_Ammo();
-				//自定义一键调头
-				single_key(R);
+				Buy_Ammo_100();
+				// //自定义一键调头
+				// single_key(R);
 				osDelay(120);
 				key0_num--;
 			}
@@ -62,7 +62,7 @@ void StartCOMTask(void const * argument)
 			if (key1_num != 0)
 			{
 				//远程买弹100
-				Remote_buy_ammo();
+				Remote_buy_ammo_100();
 				osDelay(120);
 				key1_num--;
 			}
@@ -96,6 +96,7 @@ void StartCOMTask(void const * argument)
 			{
 				//一键买弹15
 				Buy_Ammo_15();
+				// single_key(R);
 				osDelay(120);
 				key0_num--;
 			}
@@ -117,7 +118,6 @@ void StartCOMTask(void const * argument)
 			#elif ID == 4
 			if(key0_num != 0)
 			{
-				//一键买弹100
 				single_key(M);
 				single_key(0);
 				osDelay(120);
