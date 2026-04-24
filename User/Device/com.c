@@ -9,7 +9,7 @@ extern union
 // 左上是零点，和电脑画图工具统一
 #define X100 1216
 #define Y100 589    //hero+10
-#define X50 1157    //hero+5
+#define X50 1157 //hero+5
 #define Y50 589
 #define X_OK 959
 #define Y_OK 685
@@ -44,7 +44,7 @@ static void none_operate()
     HAL_UART_Transmit(&huart1, Interactive_Frame.InteractiveFrameBuffer, (Interactive_Frame.InteractiveFrameBuffer[1] + 9), 0xff);
 }
 
-void Buy_Ammo_100()
+	void Buy_Ammo_100()
 {
     base_operate(79, 0, 0, 0, 0, 0);//按键O
     osDelay(30);
@@ -63,13 +63,13 @@ void Buy_Ammo_100()
     osDelay(50);
 
     //	确认
-    base_operate(0, 0, XYES, 0, YYES, 0);
+    base_operate(0, 0, X_OK, 0, Y_OK, 0);
     osDelay(50);
 
-    base_operate(0, 0, XYES, 1, YYES, 0);
+    base_operate(0, 0, X_OK, 1, Y_OK, 0);
     osDelay(50);
 
-    base_operate(0, 0, XYES, 0, YYES, 0);
+    base_operate(0, 0, X_OK, 0, Y_OK, 0);
     osDelay(100);
 
     // 是
@@ -119,7 +119,7 @@ void Remote_buy_ammo_10()
     none_operate();
     osDelay(30);
 
-    base_operate(17, 50, 0, 0, 0, 0); // CTRL+3    远程买弹
+    base_operate(17, 51, 0, 0, 0, 0); // CTRL+3    远程买弹
     osDelay(30);
 
     none_operate();
@@ -134,7 +134,7 @@ void Remote_buy_ammo_10()
 
 void Buy_Ammo_15()
 {
-    base_operate(79, 0, 0, 0, 0, 0); // 按键O
+    base_operate(73, 0, 0, 0, 0, 0); // 按键I
     osDelay(30);
 
     none_operate();
@@ -148,27 +148,7 @@ void Buy_Ammo_15()
     osDelay(50);
 
     base_operate(0, 0, X100, 0, Y100, 0);
-    osDelay(50);
-
-    //	确认
-    base_operate(0, 0, XYES, 0, YYES, 0);
-    osDelay(50);
-
-    base_operate(0, 0, XYES, 1, YYES, 0);
-    osDelay(50);
-
-    base_operate(0, 0, XYES, 0, YYES, 0);
     osDelay(100);
-
-    // 是
-    base_operate(0, 0, XYES, 0, YYES, 0);
-    osDelay(50);
-
-    base_operate(0, 0, XYES, 1, YYES, 0);
-    osDelay(50);
-
-    base_operate(0, 0, XYES, 0, YYES, 0);
-    osDelay(50);
 
 
     //+50
@@ -179,17 +159,18 @@ void Buy_Ammo_15()
     osDelay(50);
 
     base_operate(0, 0, X50, 0, Y50, 0);
-    osDelay(50);
+    osDelay(100);
 
     //	确认
-    base_operate(0, 0, XYES, 0, YYES, 0);
+	base_operate(0, 0, X_OK, 0, Y_OK, 0);
     osDelay(50);
 
-    base_operate(0, 0, XYES, 1, YYES, 0);
+    base_operate(0, 0, X_OK, 1, Y_OK, 0);
     osDelay(50);
 
-    base_operate(0, 0, XYES, 0, YYES, 0);
+    base_operate(0, 0, X_OK, 0, Y_OK, 0);
     osDelay(100);
+	
 
     // 是
     base_operate(0, 0, XYES, 0, YYES, 0);
@@ -199,10 +180,11 @@ void Buy_Ammo_15()
     osDelay(50);
 
     base_operate(0, 0, XYES, 0, YYES, 0);
-    osDelay(50);
+    osDelay(100);
 
-    // O
-    base_operate(79, 0, 0, 0, 0, 0);
+
+    // I
+    base_operate(73, 0, 0, 0, 0, 0);
     osDelay(30);
 
     none_operate();
