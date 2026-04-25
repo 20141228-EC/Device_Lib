@@ -61,6 +61,8 @@ void Error_Handler(void);
 #define LEFT_UP_GPIO_Port GPIOA
 #define LEFT_DN_Pin GPIO_PIN_5
 #define LEFT_DN_GPIO_Port GPIOA
+#define MIDDLE_Pin GPIO_PIN_6
+#define MIDDLE_GPIO_Port GPIOA
 #define RIGHT_UP_Pin GPIO_PIN_7
 #define RIGHT_UP_GPIO_Port GPIOA
 #define RIGHT_DN_Pin GPIO_PIN_1

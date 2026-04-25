@@ -1,28 +1,33 @@
+/*ADC采样计算逻辑：
+ADC时钟：12MHz,采样时间：71.5，单个采样总周期：采样时间+12.5=84个周期，4个通道
+一轮扫描4个通道：4*84=336个周期
+采样频率=ADC时钟/总周期=35714Hz
+*/
+
 #include "adc_detect.h"
-extern volatile uint8_t g_armor_r, g_armor_g, g_armor_b;
 /* ================== 参数 ================== */
-#define HIT_BLINK_COUNT   2U
-#define HIT_ON_MS         40U
-#define HIT_OFF_MS        40U
 /* 浮点基线用于 IIR 跟随：
     - 使用浮点可以避免小幅抖动在整数运算中的舍入误差
     - `baseline_f` 保存当前的浮点基线估计，`baseline_f_inited` 标志是否已被第一次初始化
 */
 static float baseline_f[CHANNEL_NUM];   // 浮点基线缓冲（与 adc_base.baseline 对应）
 static uint8_t baseline_f_inited = 0;   // 0: 未初始化，1: 已初始化
+
 ADC_Detect_Config_t adc_detect_cfg = {
-    .gain = { 1.0f, 1.0f, 1.0f, 1.0f },
+    .gain = { 1.0f, 1.0f, 1.0f, 1.0f, 1.0f },
 
     /* 根据实际差分电压来调 */
-    .small_v_min = 0.6f,
-    .small_v_max = 1.6f,
-    .large_v_min = 1.6f,
+    .small_v_min = SMALL_V_MIN,
+    .small_v_max = SMALL_V_MAX,
+    .large_v_min = LARGE_V_MIN,
     .large_ch_min = 1U,
+
+    .md_small_v_min = MD_SMALL_V_MIN,
 
     .small_debounce_ms = 1U,
     .large_debounce_ms = 1U,
 
-    .small_interval_ms = 40U,
+    .small_interval_ms = 25U,
     .large_interval_ms = 500U,
 
     .baseline_sample_cnt = 100U
@@ -35,61 +40,13 @@ ADC_Detect_State_t adc_detect_state = {
     .last_trigger = 0U
 };
 
-/* ================== 工具函数 ================== */
-
-void ws2812_set_all(WS2812_Device_t *dev, uint8_t r, uint8_t g, uint8_t b)
-{
-    if (dev == NULL) return;
-    for (uint16_t i = 0; i < dev->led_num; i++) {
-        ws2812_set_color(dev, i, r, g, b);
-    }
-}
-
-void ws2812_show(WS2812_Device_t *dev)
-{
-    if (dev == NULL) return;
-    ws2812_encode(dev);
-    ws2812_send(dev,50);
-}
-
-void ws2812_hit_blink_blue_twice(WS2812_Device_t *dev)
-{
-    if (dev == NULL) return;
-
-    // 保存受击前颜色快照
-    uint8_t save_r = g_armor_r;
-    uint8_t save_g = g_armor_g;
-    uint8_t save_b = g_armor_b;
-
-    /* 如果在别处用 ws2812_pause_flag 避免影响 ADC，
-    这里保存并临时放行显示（否则 send() 会直接 return） */
-    uint8_t old_pause = ws2812_pause_flag;
-    ws2812_pause_flag = 0;
-
-    for (uint8_t i = 0; i < HIT_BLINK_COUNT; i++) {
-        /* 灭 */
-        ws2812_set_all(dev, 0, 0, 0);
-        ws2812_show(dev);
-        HAL_Delay(HIT_OFF_MS);
-
-        
-        ws2812_set_all(dev, save_r, save_g, save_b);
-        ws2812_show(dev);
-        HAL_Delay(HIT_ON_MS);
-    }
-
-    /* 关键：恢复受击前颜色（不是固定蓝） */
-    ws2812_set_all(dev, save_r, save_g, save_b);
-    ws2812_show(dev);
-
-    ws2812_pause_flag = old_pause;
-}
-
+//ADC原始值转化为电压值
 static float adc_to_voltage(uint16_t adc)
 {
     return (float)adc * ADC_REF_VOLTAGE / ADC_RESOLUTION;
 }
 
+//采集ADC基线
 static void capture_baseline(uint16_t cnt)
 {
     /*
@@ -119,6 +76,7 @@ static void capture_baseline(uint16_t cnt)
     adc_base.baseline_ready = 1;
 }
 
+//计算各个通道值计算差值
 void adc_detect_get_vdiff(float out_vdiff[CHANNEL_NUM])
 {
     if (!out_vdiff) return;
@@ -136,7 +94,8 @@ void adc_detect_get_vdiff(float out_vdiff[CHANNEL_NUM])
 /* ================== 判定逻辑 ================== */
 static bool is_small_by_v(float vdiff[CHANNEL_NUM])
 {
-    for (uint8_t ch = 0; ch < CHANNEL_NUM; ch++) {
+    /* 仅前四路参与常规判定，MD(索引0)单独处理 */
+    for (uint8_t ch = 1U; ch < CHANNEL_NUM; ch++) {
         if (vdiff[ch] >= adc_detect_cfg.small_v_min &&
             vdiff[ch] <= adc_detect_cfg.small_v_max) {
             return true;
@@ -148,12 +107,19 @@ static bool is_small_by_v(float vdiff[CHANNEL_NUM])
 static bool is_large_by_v(float vdiff[CHANNEL_NUM])
 {
     uint8_t cnt = 0;
-    for (uint8_t ch = 0; ch < CHANNEL_NUM; ch++) {
+    /* 仅前四路参与常规判定，MD(索引0)单独处理 */
+    for (uint8_t ch = 1U; ch < CHANNEL_NUM; ch++) {
         if (vdiff[ch] >= adc_detect_cfg.large_v_min) {
             cnt++;
         }
     }
     return (cnt >= adc_detect_cfg.large_ch_min);
+}
+
+static bool is_md_small_by_v(float vdiff[CHANNEL_NUM])
+{
+    float md_v = vdiff[0];
+    return (md_v >= adc_detect_cfg.md_small_v_min);
 }
 
 /* ================== 初始化 ================== */
@@ -169,6 +135,7 @@ void adc_detect_init(void)
     capture_baseline(adc_detect_cfg.baseline_sample_cnt);
 }
 
+//无击打时更新基线
 static void baseline_follow_when_quiet(void)
 {
     if (!adc_base.baseline_ready) return;
@@ -218,6 +185,8 @@ void adc_detect_process(WS2812_Device_t *dev)
 
     if (!adc_base.baseline_ready) return;
 
+    ws2812_hit_blink_service(dev);
+
     uint32_t now = HAL_GetTick();
     float vdiff[CHANNEL_NUM];
 
@@ -225,6 +194,9 @@ void adc_detect_process(WS2812_Device_t *dev)
 
     bool large = is_large_by_v(vdiff);
     bool small = (!large) && is_small_by_v(vdiff);
+    bool md_by_adc = is_md_small_by_v(vdiff);
+    bool middle_hit = (HAL_GPIO_ReadPin(GPIOB, GPIO_PIN_13) == GPIO_PIN_SET);
+    bool md_mode = md_by_adc || middle_hit;
 
     /* 时间型消抖：检测到持续满足阈值一段时间才认为有效 */
     static uint32_t debounce_ts = 0;
@@ -251,25 +223,28 @@ void adc_detect_process(WS2812_Device_t *dev)
                 (now - debounce_ts >= adc_detect_cfg.large_debounce_ms) &&
                 (now - adc_detect_state.last_trigger >= adc_detect_cfg.large_interval_ms)) {
 
-                adc_detect_state.valid_ball = BALL_LARGE;
+                adc_detect_state.valid_ball = md_mode ? BALL_MD_LARGE : BALL_LARGE;
                 adc_detect_state.last_trigger = now;
                 debouncing = false;
-								ws2812_hit_blink_blue_twice(dev);
+                ws2812_hit_blink_blue_twice(dev);
             }
 
             if (small &&
                 (now - debounce_ts >= adc_detect_cfg.small_debounce_ms) &&
                 (now - adc_detect_state.last_trigger >= adc_detect_cfg.small_interval_ms)) {
 
-                adc_detect_state.valid_ball = BALL_SMALL;
+                adc_detect_state.valid_ball = md_mode ? BALL_MD_SMALL : BALL_SMALL;
                 adc_detect_state.last_trigger = now;
                 debouncing = false;
-								ws2812_hit_blink_blue_twice(dev);
+                ws2812_hit_blink_blue_twice(dev);
             }
         }
     } else {
         debouncing = false;
-		baseline_follow_when_quiet();
+    }
+
+    if (!(large || small)) {
+        baseline_follow_when_quiet();
     }
 }
 

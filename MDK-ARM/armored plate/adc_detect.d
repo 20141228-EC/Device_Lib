@@ -34,3 +34,4 @@ armored plate\adc_detect.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_fl
 armored plate\adc_detect.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_pwr.h
 armored plate\adc_detect.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_spi.h
 armored plate\adc_detect.o: ../Core/Inc/ws2812.h
+armored plate\adc_detect.o: ../Core/Inc/Config.h

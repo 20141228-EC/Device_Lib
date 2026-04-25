@@ -32,6 +32,7 @@
 #include "can_receive.h"
 #include <stdio.h>
 #include <string.h>
+#include "Config.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -55,7 +56,7 @@
 // 定义WS2812设备实例（12颗灯*2组=24颗灯）
 WS2812_Device_t ws2812_dev;
 uint16_t adc_dma_buf[CHANNEL_NUM] = {0};
-float UF,UR,DF,DR,UFV,URV,DFV,DRV = 0;
+float UF,UR,DF,DR,UFV,URV,DFV,DRV,MD,MDV = 0;
 //uint16_t pos = 0;  // 灯珠循环位置
 /* USER CODE END PV */
 
@@ -73,7 +74,9 @@ void HAL_SPI_TxCpltCallback(SPI_HandleTypeDef *hspi)
         ws2812_spi_tx_cplt_isr(&ws2812_dev);
     }
 }
-float b =0;
+float middle_hit = 0;
+
+
 float v[CHANNEL_NUM];
 /* USER CODE END 0 */
 
@@ -137,26 +140,30 @@ int main(void)
   /* USER CODE BEGIN WHILE */
   while (1)
   {
+		middle_hit = HAL_GPIO_ReadPin(GPIOB,GPIO_PIN_13);
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
 		CAN_Task_Poll();
 		if (color_update_flag == 1)
     {
-				b = target_color;
+				
         armor_set_color(target_color); 
         color_update_flag = 0; 
     }
 		//adc_baseline.adc_baseline[1]
 		adc_detect_get_vdiff(v);
-		DR = v[0];
-		UR = v[1];
-		DF = v[2];
-		UF = v[3];
-		DRV = (float)adc_dma_buf[0] * ADC_REF_VOLTAGE / ADC_RESOLUTION;
-		URV = (float)adc_dma_buf[1] * ADC_REF_VOLTAGE / ADC_RESOLUTION;
-		DFV = (float)adc_dma_buf[2] * ADC_REF_VOLTAGE / ADC_RESOLUTION;
-		UFV = (float)adc_dma_buf[3] * ADC_REF_VOLTAGE / ADC_RESOLUTION;
+    /* 当前ADC顺序: [0]=CH6(MD), [1]=CH3, [2]=CH5, [3]=CH7, [4]=CH9 */
+    MD = v[0];
+    DR = v[1];
+    UR = v[2];
+    DF = v[3];
+    UF = v[4];
+    MDV = (float)adc_dma_buf[0] * ADC_REF_VOLTAGE / ADC_RESOLUTION;
+    DRV = (float)adc_dma_buf[1] * ADC_REF_VOLTAGE / ADC_RESOLUTION;
+    URV = (float)adc_dma_buf[2] * ADC_REF_VOLTAGE / ADC_RESOLUTION;
+    DFV = (float)adc_dma_buf[3] * ADC_REF_VOLTAGE / ADC_RESOLUTION;
+    UFV = (float)adc_dma_buf[4] * ADC_REF_VOLTAGE / ADC_RESOLUTION;
 		adc_detect_process(&ws2812_dev);
 		ProjectileHit_Process(&hcan);
 		

@@ -30,3 +30,4 @@ armored plate\ws2812.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_flash_
 armored plate\ws2812.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_pwr.h
 armored plate\ws2812.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_spi.h
 armored plate\ws2812.o: D:\keil5\core\ARM\ARMCC\Bin\..\include\string.h
+armored plate\ws2812.o: ../Core/Inc/Config.h

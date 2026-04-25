@@ -35,6 +35,7 @@ armored plate\can_receive.o: ../Core/Inc/gpio.h
 armored plate\can_receive.o: ../Core/Inc/spi.h
 armored plate\can_receive.o: ../Core/Inc/ws2812.h
 armored plate\can_receive.o: D:\keil5\core\ARM\ARMCC\Bin\..\include\string.h
+armored plate\can_receive.o: ../Core/Inc/Config.h
 armored plate\can_receive.o: ../Core/Inc/adc_detect.h
 armored plate\can_receive.o: D:\keil5\core\ARM\ARMCC\Bin\..\include\stdbool.h
 armored plate\can_receive.o: D:\keil5\core\ARM\ARMCC\Bin\..\include\stdlib.h

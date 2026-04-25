@@ -9,9 +9,6 @@ CAN_TxHeaderTypeDef   can_tx_header;
 uint8_t               can_tx_data[CAN_DATA_LEN] = {0};
 uint32_t              can_tx_mailbox;
 float c = 0;
-volatile uint8_t g_armor_r = 0;
-volatile uint8_t g_armor_g = 0;
-volatile uint8_t g_armor_b = 255;
 // CAN接收滤波配置（只接收中控0x123的帧，过滤其他干扰）
 HAL_StatusTypeDef CAN_Init(CAN_HandleTypeDef *hcan)
 {
@@ -89,50 +86,12 @@ void CAN_Receive_Color_Data_Handle(void)
 	color_update_flag = 1; // 仅设置标志位，不直接执行颜色更新
 		
 }
-void armor_set_color(uint8_t color) {
-     uint8_t r = 0, g = 0, b = 0;
-
-    // 第一步：根据指令计算RGB
-    switch (color) {
-        case COLOR_OFF:
-            r = 0;   g = 0;   b = 0;
-            break;
-        case COLOR_RED:
-            r = 255; g = 0;   b = 0;
-            break;
-        case COLOR_GREEN:
-            r = 0;   g = 255; b = 0;
-            break;
-        case COLOR_BLUE:
-            r = 0;   g = 0;   b = 255;
-            break;
-        default:
-            // 未知指令默认青色（方便调试）
-            r = 0;   g = 255; b = 255;
-            break;
-    }
-
-    // 关键：更新当前底色记录（供受击闪烁后恢复）
-    g_armor_r = r;
-    g_armor_g = g;
-    g_armor_b = b;
-
-    // 第二步：设置所有灯珠颜色
-    for (uint16_t i = 0; i < ws2812_dev.led_num; i++) {
-        ws2812_set_color(&ws2812_dev, i, r, g, b);
-    }
-
-    // 第二步：所有灯珠颜色设置完成后，统一编码+发送（关键！）
-    ws2812_encode(&ws2812_dev);
-    ws2812_send(&ws2812_dev,50);
-}
-
 HAL_StatusTypeDef CAN_Send_Projectile_Hit(CAN_HandleTypeDef *hcan, uint8_t projectile_type)
 {
     
     // 构造发送数据：第0字节=弹丸类型，其余补0（符合8字节数据帧要求）
     memset(can_tx_data, 0x00, CAN_DATA_LEN);  // 所有字节先清0
-    can_tx_data[0] = projectile_type;         // 第0字节存储弹丸类型（0x04/0x09）
+    can_tx_data[0] = projectile_type;         // 第0字节存储弹丸类型（0x04/0x09/0x10/0x11）
 
     // 发送CAN消息（自动选择空闲邮箱）
     return HAL_CAN_AddTxMessage(hcan, &can_tx_header, can_tx_data, &can_tx_mailbox);
@@ -150,11 +109,19 @@ void ProjectileHit_Process(CAN_HandleTypeDef *hcan)
         switch (ball_type)
         {
             case BALL_SMALL:
-                CAN_Send_Projectile_Hit(hcan, PROJECTILE_SMALL); // 0x04
+                CAN_Send_Projectile_Hit(hcan, PROJECTILE_SMALL);
                 break;
 
             case BALL_LARGE:
-                CAN_Send_Projectile_Hit(hcan, PROJECTILE_LARGE); // 0x09
+                CAN_Send_Projectile_Hit(hcan, PROJECTILE_LARGE);
+                break;
+
+            case BALL_MD_SMALL:
+                CAN_Send_Projectile_Hit(hcan, PROJECTILE_MD_SMALL);
+                break;
+
+            case BALL_MD_LARGE:
+                CAN_Send_Projectile_Hit(hcan, PROJECTILE_MD_LARGE);
                 break;
 
             default:

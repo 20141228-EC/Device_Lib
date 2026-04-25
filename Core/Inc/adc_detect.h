@@ -7,16 +7,19 @@
 #include <stdlib.h>
 #include "main.h"
 #include "ws2812.h"
+#include "Config.h"
 
 /* ================== 基本参数 ================== */
-#define CHANNEL_NUM        4U
+#define CHANNEL_NUM        5U
 #define ADC_RESOLUTION     4096U
 #define ADC_REF_VOLTAGE    3.3f
 
 typedef enum {
     BALL_NONE = 0,
     BALL_SMALL,
-    BALL_LARGE
+    BALL_LARGE,
+    BALL_MD_SMALL,
+    BALL_MD_LARGE
 } BALL;
 
 /* ================== 手动可调配置 ==================
@@ -35,6 +38,8 @@ typedef struct {
 
     float    large_v_min;
     uint8_t  large_ch_min;
+
+    float    md_small_v_min;
 
     uint32_t small_debounce_ms;
     uint32_t large_debounce_ms;
@@ -75,12 +80,5 @@ void     adc_detect_clear_hit_counts(void);
 
 /* 调参辅助：读取当前每通道“差分电压”(V)，用于现场观测/打印 */
 void adc_detect_get_vdiff(float out_vdiff[CHANNEL_NUM]);
-
-/* ws2812 工具 */
-void ws2812_set_all(WS2812_Device_t *dev, uint8_t r, uint8_t g, uint8_t b);
-void ws2812_show(WS2812_Device_t *dev);
-
-/* 受击闪烁：现在是“非阻塞启动”，闪烁在 adc_detect_process 内部自动推进 */
-void ws2812_hit_blink_blue_twice(WS2812_Device_t *dev);
 
 #endif /* __ADC_DETECT_H */

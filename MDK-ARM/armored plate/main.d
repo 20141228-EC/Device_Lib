@@ -36,6 +36,7 @@ armored plate\main.o: ../Core/Inc/spi.h
 armored plate\main.o: ../Core/Inc/gpio.h
 armored plate\main.o: ../Core/Inc/ws2812.h
 armored plate\main.o: D:\keil5\core\ARM\ARMCC\Bin\..\include\string.h
+armored plate\main.o: ../Core/Inc/Config.h
 armored plate\main.o: ../Core/Inc/adc_detect.h
 armored plate\main.o: D:\keil5\core\ARM\ARMCC\Bin\..\include\stdbool.h
 armored plate\main.o: D:\keil5\core\ARM\ARMCC\Bin\..\include\stdlib.h

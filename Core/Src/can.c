@@ -54,6 +54,7 @@ void MX_CAN_Init(void)
     Error_Handler();
   }
   /* USER CODE BEGIN CAN_Init 2 */
+	
 //	 if (CAN_Receive_Init() != HAL_OK) {
 //        Error_Handler();
 //    }

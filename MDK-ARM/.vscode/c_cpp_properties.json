@@ -99,16 +99,16 @@
         {
             "name": "armored plate",
             "includePath": [
-                "c:\\Users\\FALLACY\\Desktop\\rp_all\\outpost\\armored_plate\\Core\\Inc",
-                "c:\\Users\\FALLACY\\Desktop\\rp_all\\outpost\\armored_plate\\Drivers\\STM32F1xx_HAL_Driver\\Inc",
-                "c:\\Users\\FALLACY\\Desktop\\rp_all\\outpost\\armored_plate\\Drivers\\STM32F1xx_HAL_Driver\\Inc\\Legacy",
-                "c:\\Users\\FALLACY\\Desktop\\rp_all\\outpost\\armored_plate\\Drivers\\CMSIS\\Device\\ST\\STM32F1xx\\Include",
-                "c:\\Users\\FALLACY\\Desktop\\rp_all\\outpost\\armored_plate\\Drivers\\CMSIS\\Include",
+                "d:\\rp\\outpost\\armored_plate\\Core\\Inc",
+                "d:\\rp\\outpost\\armored_plate\\Drivers\\STM32F1xx_HAL_Driver\\Inc",
+                "d:\\rp\\outpost\\armored_plate\\Drivers\\STM32F1xx_HAL_Driver\\Inc\\Legacy",
+                "d:\\rp\\outpost\\armored_plate\\Drivers\\CMSIS\\Device\\ST\\STM32F1xx\\Include",
+                "d:\\rp\\outpost\\armored_plate\\Drivers\\CMSIS\\Include",
                 "D:\\keil5\\core\\ARM\\ARMCC\\include",
                 "D:\\keil5\\core\\ARM\\ARMCC\\include\\rw",
-                "c:\\Users\\FALLACY\\Desktop\\rp_all\\outpost\\armored_plate\\MDK-ARM",
-                "c:\\Users\\FALLACY\\Desktop\\rp_all\\outpost\\armored_plate\\Core\\Src",
-                "c:\\Users\\FALLACY\\Desktop\\rp_all\\outpost\\armored_plate\\Drivers\\STM32F1xx_HAL_Driver\\Src"
+                "d:\\rp\\outpost\\armored_plate\\MDK-ARM",
+                "d:\\rp\\outpost\\armored_plate\\Core\\Src",
+                "d:\\rp\\outpost\\armored_plate\\Drivers\\STM32F1xx_HAL_Driver\\Src"
             ],
             "defines": [
                 "USE_HAL_DRIVER",

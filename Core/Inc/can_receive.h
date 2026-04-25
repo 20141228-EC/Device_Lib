@@ -7,7 +7,7 @@
 #include "spi.h"
 #include "ws2812.h"
 #include "adc_detect.h"
-
+#include "Config.h"
 
 // 颜色编码（与中控端完全一致）
 #define COLOR_OFF    0x05
@@ -20,6 +20,8 @@
 // 弹丸类型定义
 #define PROJECTILE_SMALL 0x04  // 小弹丸
 #define PROJECTILE_LARGE 0x09  // 大弹丸
+#define PROJECTILE_MD_SMALL 0x10 // MD通道小弹丸
+#define PROJECTILE_MD_LARGE 0x11 // MD通道大弹丸
 #define SOFT_RESET 0x01
 #define CAN_FILTER_BANK       0              // 过滤器编号
 #define CAN_RX_FIFO           CAN_RX_FIFO0   // 接收FIFO（CAN_RX_FIFO0/CAN_RX_FIFO1）
