@@ -94,7 +94,7 @@ void StartCOMTask(void const * argument)
 			#elif ID == 3
 			if(key0_num != 0)
 			{
-				//一键买弹15
+				//一键买弹10
 				Buy_Ammo_15();
 				// single_key(R);
 				osDelay(120);

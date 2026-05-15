@@ -151,15 +151,15 @@ void Buy_Ammo_15()
     osDelay(100);
 
 
-    //+50
-    base_operate(0, 0, X50, 0, Y50, 0);
-    osDelay(50);
+//    //+50
+//    base_operate(0, 0, X50, 0, Y50, 0);
+//    osDelay(50);
 
-    base_operate(0, 0, X50, 1, Y50, 0);
-    osDelay(50);
+//    base_operate(0, 0, X50, 1, Y50, 0);
+//    osDelay(50);
 
-    base_operate(0, 0, X50, 0, Y50, 0);
-    osDelay(100);
+//    base_operate(0, 0, X50, 0, Y50, 0);
+//    osDelay(100);
 
     //	确认
 	base_operate(0, 0, X_OK, 0, Y_OK, 0);
